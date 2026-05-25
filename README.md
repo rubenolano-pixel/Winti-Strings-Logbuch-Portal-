@@ -1,16 +1,76 @@
-# React + Vite
+# 🎾 Winti Strings – Tennis Besaitungs-Service Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ein professionelles Kunden-Portal für den Tennis-Besaitungs-Service **Winti Strings** in Winterthur.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend:** React 19 + Vite
+- **Styling:** Tailwind CSS
+- **Backend:** Supabase (Auth + PostgreSQL)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Für Kunden
+- 🔐 **Magic Link Login** – passwordlos per E-Mail
+- ⏳ **Pending-Flow** – Registrierung mit Admin-Freischaltung
+- 📊 **Dashboard** – aktuelle Bespannung, Verschleissbalken, Empfehlung & Stats
+- 📋 **Logbuch** – Timeline aller Bespannungen mit Jahres-Filter
 
-## Expanding the ESLint configuration
+### Für Admin (ruben.olano@hotmail.com)
+- 👥 **Kundenverwaltung** – alle Kunden einsehen, aktivieren/deaktivieren
+- ✅ **Pending-Anfragen** – neue Kunden freischalten
+- 🎾 **Bespannung erfassen** – Saite, Spannung, Typ, Bewertung, Notiz
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Setup
+
+### 1. Dependencies installieren
+```bash
+npm install
+```
+
+### 2. Umgebungsvariablen konfigurieren
+```bash
+cp .env.example .env
+# .env mit Supabase-Credentials befüllen
+```
+
+### 3. Supabase-Tabellen erstellen
+SQL-Migration im Supabase SQL-Editor ausführen:
+```
+supabase/migrations.sql
+```
+
+### 4. Dev-Server starten
+```bash
+npm run dev
+```
+
+## Projektstruktur
+
+```
+src/
+├── views/
+│   ├── LoginView.jsx      # Magic Link Login
+│   ├── PendingView.jsx    # Warte-/Registrierungsscreen
+│   ├── DashboardView.jsx  # Hauptdashboard
+│   ├── LogbuchView.jsx    # Bespannungs-Timeline
+│   └── AdminView.jsx      # Admin-Panel
+├── components/
+│   ├── BottomNav.jsx      # Navigation
+│   └── LoadingSpinner.jsx
+├── lib/
+│   └── supabase.js        # Supabase Client
+└── App.jsx                # Routing & Auth-State
+```
+
+## Design
+
+| Token | Wert |
+|-------|------|
+| Primärfarbe (Tennis-Grün) | `#0f7c3a` |
+| Akzentfarbe (Gelb) | `#f4c430` |
+| Hintergrund | `#fafaf7` |
+| Font | system-ui |
+
+---
+*Winti Strings – Winterthur 🎾*
